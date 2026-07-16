@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ИС «ПромЗаказ»</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="loginView" class="login-screen">
+    <section class="login-card">
+      <div class="login-brand">ИС «ПромЗаказ»</div>
+      <div class="login-content">
+        <h1>Вход в систему</h1>
+        <form id="loginForm" class="login-form">
+          <label>
+            <span>Логин</span>
+            <input name="login" value="manager" autocomplete="username" />
+          </label>
+          <label>
+            <span>Пароль</span>
+            <input name="password" type="password" value="demo" autocomplete="current-password" />
+          </label>
+          <div class="login-actions">
+            <button type="submit" class="primary-button">Войти</button>
+            <button type="button" class="secondary-button">Справка</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <div id="appView" class="app-frame hidden">
+    <header class="topbar">
+      <button class="brand-button" data-open-view="dashboard">ИС «ПромЗаказ»</button>
+      <div class="topbar-right">
+        <span id="apiStatus" class="api-status">API: проверка</span>
+        <button id="logoutButton" class="text-button">Выход</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="Основное меню">
+        <button class="nav-button" data-view="dashboard">Главная</button>
+        <button class="nav-button" data-view="orders">Заказы</button>
+        <button class="nav-button" data-view="clients">Клиенты</button>
+        <button class="nav-button" data-view="materials">Материалы</button>
+        <button class="nav-button" data-view="production">Производство</button>
+        <button class="nav-button" data-view="reports">Отчеты</button>
+        <button class="nav-button nav-small" data-view="admin">Администрирование</button>
+      </aside>
+
+      <main class="content">
+        <section id="dashboard" class="view active-view" data-nav="dashboard">
+          <h1>Главная</h1>
+          <p class="subtitle">Сводная информация по активным производственным заказам</p>
+
+          <div class="dashboard-cards">
+            <article class="info-card">
+              <span>Номер заказа</span>
+              <strong id="dashboardOrderNumber">PM-2026-00045</strong>
+            </article>
+            <article class="info-card">
+              <span>Клиент</span>
+              <strong id="dashboardClient">Петров А.С.</strong>
+            </article>
+            <article class="info-card">
+              <span>Статус</span>
+              <strong id="dashboardStatus">В производстве</strong>
+            </article>
+            <article class="info-card">
+              <span>Срок</span>
+              <strong id="dashboardDeadline">14.07.2026</strong>
+            </article>
+            <article class="info-card">
+              <span>Ответственный</span>
+              <strong id="dashboardResponsible">Сидорова Н.П.</strong>
+            </article>
+          </div>
+
+          <div class="panel chart-panel compact-chart">
+            <h2>Статусы заказов</h2>
+            <div class="mini-bars" aria-label="Статусы заказов">
+              <div class="mini-bar-item"><b>12</b><i style="height: 58px"></i><span>Новые</span></div>
+              <div class="mini-bar-item"><b>28</b><i style="height: 118px"></i><span>В работе</span></div>
+              <div class="mini-bar-item"><b>9</b><i style="height: 48px"></i><span>Готово</span></div>
+              <div class="mini-bar-item"><b>5</b><i style="height: 34px"></i><span>Ожидают закупки</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="orders" class="view" data-nav="orders">
+          <h1>Заказы</h1>
+          <p class="subtitle">Реестр производственных заказов</p>
+
+          <div class="search-row">
+            <input id="orderSearch" type="search" placeholder="Поиск по номеру или клиенту" />
+            <button class="primary-button" data-open-view="create">Создать заказ</button>
+          </div>
+
+          <div class="table-card">
+            <table>
+              <thead>
+                <tr>
+                  <th>№</th>
+                  <th>Клиент</th>
+                  <th>Статус</th>
+                  <th>Срок</th>
+                  <th>Ответственный</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTable">
+                <tr><td colspan="5">Загрузка данных...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="orderCard" class="view" data-nav="orders">
+          <h1>Заказы</h1>
+          <p class="subtitle">Карточка производственного заказа PM-2026-00045</p>
+
+          <div class="order-card-grid">
+            <article class="panel details-panel">
+              <h2>Основные сведения</h2>
+              <dl>
+                <dt>Клиент</dt><dd id="cardClient">Петров А.С.</dd>
+                <dt>Изделие</dt><dd id="cardProduct">Шкаф-купе</dd>
+                <dt>Дата создания</dt><dd id="cardCreated">10.07.2026</dd>
+                <dt>Срок исполнения</dt><dd id="cardDeadline">14.07.2026</dd>
+              </dl>
+            </article>
+
+            <article class="panel details-panel">
+              <h2>Статус и ответственные</h2>
+              <dl>
+                <dt>Статус</dt><dd id="cardStatus">В производстве</dd>
+                <dt>Менеджер</dt><dd id="cardManager">Сидорова Н.П.</dd>
+                <dt>Мастер</dt><dd id="cardMaster">Иванов П.П.</dd>
+                <dt>Приоритет</dt><dd>Средний</dd>
+              </dl>
+            </article>
+          </div>
+
+          <article class="panel stages-panel">
+            <h2>Этапы производства</h2>
+            <div id="orderCardStages"><div class="stage-row"><span>Загрузка...</span></div></div>
+          </article>
+        </section>
+
+        <section id="create" class="view" data-nav="orders">
+          <h1>Заказы</h1>
+          <p class="subtitle">Форма создания нового производственного заказа</p>
+
+          <form id="orderForm" class="panel create-form">
+            <label><span>Клиент</span><input name="client_name" value="Петров А.С." /></label>
+            <label><span>Изделие</span><input name="product_name" value="Шкаф-купе" /></label>
+            <label><span>Срок исполнения</span><input name="deadline_text" value="14.07.2026" /></label>
+            <label><span>Ответственный</span><input name="responsible" value="Сидорова Н.П." /></label>
+            <label><span>Статус</span><input name="status_text" value="Новый" /></label>
+            <label class="comment-field"><span>Комментарий</span><textarea name="description">Изготовление шкафа-купе по индивидуальным размерам</textarea></label>
+            <input name="order_number" type="hidden" value="PM-2026-00052" />
+            <input name="client_id" type="hidden" value="1" />
+            <input name="price" type="hidden" value="68500" />
+            <input name="deadline" type="hidden" value="2026-07-14" />
+            <button type="submit" class="primary-button save-button">Сохранить</button>
+            <p id="formMessage" class="form-message"></p>
+          </form>
+        </section>
+
+        <section id="clients" class="view" data-nav="clients">
+          <h1>Клиенты</h1>
+          <p class="subtitle">Справочник клиентов и история заказов</p>
+
+          <div class="table-card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Код</th>
+                  <th>Клиент</th>
+                  <th>Телефон</th>
+                  <th>E-mail</th>
+                  <th>Количество заказов</th>
+                </tr>
+              </thead>
+              <tbody id="clientsTable">
+                <tr><td colspan="5">Загрузка данных...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="materials" class="view" data-nav="materials">
+          <h1>Материалы</h1>
+          <p class="subtitle">Учет материалов и складских остатков</p>
+
+          <div class="table-card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Материал</th>
+                  <th>Ед. изм.</th>
+                  <th>Остаток</th>
+                  <th>Мин. остаток</th>
+                  <th>Статус</th>
+                </tr>
+              </thead>
+              <tbody id="materialsTable">
+                <tr><td colspan="5">Загрузка данных...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="production" class="view" data-nav="production">
+          <h1>Производство</h1>
+          <p class="subtitle">Этапы выполнения заказа PM-2026-00045</p>
+
+          <article class="panel stages-panel production-panel">
+            <h2>Производственные этапы</h2>
+            <div id="productionStages"><div class="stage-row"><span>Загрузка...</span></div></div>
+          </article>
+        </section>
+
+        <section id="reports" class="view" data-nav="reports">
+          <h1>Отчеты</h1>
+          <p class="subtitle">Аналитический отчет по производственным заказам</p>
+
+          <div class="report-kpis">
+            <article class="info-card"><span>Заказов за месяц</span><strong id="reportTotalOrders">0</strong></article>
+            <article class="info-card"><span>В срок</span><strong id="reportOnTime">0%</strong></article>
+            <article class="info-card"><span>Средний цикл</span><strong id="reportAverageCycle">0 дн.</strong></article>
+            <article class="info-card"><span>Просрочено</span><strong id="reportOverdue">0</strong></article>
+          </div>
+
+          <div class="report-grid">
+            <article class="panel report-panel">
+              <h2>Динамика заказов</h2>
+              <div id="reportBars" class="large-bars"></div>
+            </article>
+
+            <article class="panel report-panel">
+              <h2>Распределение по статусам</h2>
+              <div class="donut-layout">
+                <div id="reportDonut" class="donut"></div>
+                <ul id="reportLegend" class="legend"></ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="admin" class="view" data-nav="admin">
+          <h1>Администрирование</h1>
+          <p class="subtitle">Управление пользователями и ролями доступа</p>
+
+          <div class="table-card admin-table">
+            <button id="addUserButton" class="primary-button add-user">Добавить пользователя</button>
+            <table>
+              <thead>
+                <tr>
+                  <th>ФИО</th>
+                  <th>Логин</th>
+                  <th>Роль</th>
+                  <th>Статус</th>
+                  <th>Последний вход</th>
+                </tr>
+              </thead>
+              <tbody id="usersTable"><tr><td colspan="5">Загрузка данных...</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

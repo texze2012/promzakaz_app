@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    container_name: promzakaz_postgres
+    environment:
+      POSTGRES_DB: promzakaz
+      POSTGRES_USER: promzakaz
+      POSTGRES_PASSWORD: promzakaz_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - promzakaz_pgdata:/var/lib/postgresql/data
+
+volumes:
+  promzakaz_pgdata:
